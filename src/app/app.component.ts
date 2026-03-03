@@ -11,4 +11,5 @@ import { ChildComponent } from './child/child.component';
 })
 export class AppComponent {
   title = 'CodeSandbox';
+  parentValue = "10";
 }
