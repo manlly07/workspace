@@ -34,9 +34,9 @@ export class TasksComponent implements OnInit {
       description: [''],
       status: [TaskStatusEnum.PENDING, enumValidator(TaskStatusEnum)],
       priority: [PriorityEnum.LOW, enumValidator(PriorityEnum)],
-    dueDate: [new Date()]
-  })
-}
+      dueDate: [new Date()],
+    });
+  }
 
   handleMarkAsDone(id: string) {
     const task = this.items.find((item) => item.id === id);
