@@ -3,16 +3,23 @@ import { tasks } from '../data/tasks.data';
 import { CommonModule } from '@angular/common';
 import { TaskStatusEnum } from '../enums/task-status.enum';
 import { Tasks } from '../interfaces/tasks.interface';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-tasks',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './tasks.component.html',
   styleUrl: './tasks.component.css',
 })
 export class TasksComponent implements OnInit {
   items: Tasks[] = [];
+
+  taskForm = new FormGroup<Particular<Tasks>({
+    title: new FormControl(''),
+    // description: new
+  });
+  
   ngOnInit(): void {
     this.items = tasks;
   }
@@ -30,6 +37,5 @@ export class TasksComponent implements OnInit {
     console.log('delete', id);
     this.items = this.items.filter((item) => item.id !== id);
   }
-handleAdd() {
-      
-  }}
+  handleAdd() {}
+}
