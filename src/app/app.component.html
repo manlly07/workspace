@@ -14,7 +14,6 @@
 <div class="content" role="main">
   <h1>Welcome to {{ title }}!</h1>
   <h2>Start editing to see some magic happen</h2>
-  <app-child name="{{ title + '3333' }}" [(value)]="parentValue"></app-child>
-  {{parentValue}}
+  <app-tasks></app-tasks>
 </div>
 <router-outlet />
